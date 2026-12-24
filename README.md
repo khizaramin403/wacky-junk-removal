@@ -1,7 +1,9 @@
 # Wacky Junk Removal
 
-Next.js, Tailwind CSS, Ant Design, Motion and anime.js, with components from
-Magic UI (review wall) and Motion Primitives (headline word) in `src/components/ui`.
+Next.js, Tailwind CSS, [Motion](https://motion.dev) and [anime.js](https://animejs.com).
+Components adapted from Magic UI (review marquee), React Bits (moving junk band)
+and Aceternity UI (service card hover). Fonts are Tanker and Switzer from
+Fontshare, served from `src/fonts`.
 
 ## Run it
 
@@ -20,6 +22,9 @@ commit `public/photos`. Until then the site loads photos from the old site.
 | --- | --- |
 | Phone, address, hours, Google rating and review count | `src/data/site.ts` |
 | Reviews | `src/data/reviews.json` |
+| Counts under "What people bring up" | `themes` in `src/data/reviews.ts` |
+| Common questions | `src/data/faqs.ts` |
+| Logo files | `public/brand` |
 | Services (each one gets its own page) | `src/data/services.ts` |
 | Photo captions and gallery filters | `src/data/photos.json` |
 | Colors and fonts | `src/app/globals.css` |

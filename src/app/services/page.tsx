@@ -1,9 +1,14 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { PageHead } from "@/components/page-head";
-import { Photo } from "@/components/photo";
+import { ContactButtons } from "@/components/contact-buttons";
+import { FaqSection } from "@/components/faq";
+import { ItemFinder } from "@/components/item-finder";
+import { PageHero } from "@/components/page-hero";
+import { Shot } from "@/components/photo";
+import { Process } from "@/components/process";
 import { QuoteBand } from "@/components/quote-band";
-import { services } from "@/data/services";
+import { ReviewQuotes } from "@/components/review-quotes";
+import { ServiceCards } from "@/components/service-cards";
+import { serviceFaqs } from "@/data/faqs";
 
 export const metadata: Metadata = {
   title: "Junk removal services in Temple, TX",
@@ -11,28 +16,48 @@ export const metadata: Metadata = {
   alternates: { canonical: "/services" },
 };
 
+const included = [
+  ["Trash and dumping", "Already included in our service."],
+  ["Curbside pickup", "Leave it at the curb and we'll take it from there."],
+  ["Contactless service", "Tell us where it is. You don't have to come to the door."],
+  ["All the lifting", "You point. We carry, load and haul."],
+];
+
 export default function Services() {
   return (
     <>
-      <PageHead title="If it's junk, we take it">
-        <p>Trash and dumping are included. Curbside pickup and contactless service are available.</p>
-      </PageHead>
+      <PageHero title="If it's junk, we take it" photo={38} position="50% 60%">
+        <p>One armchair or a whole house. We load it, haul it and dump it, any day of the week.</p>
+        <ContactButtons className="mt-8" />
+      </PageHero>
+
       <section className="section">
-        <ul className="wrap grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((s) => (
-            <li key={s.slug}>
-              <Link href={`/services/${s.slug}`} className="group block">
-                <span className="relative block aspect-[4/3] overflow-hidden rounded-[5px] bg-concrete">
-                  <Photo id={s.photos[0]} sizes="(min-width: 1024px) 390px, (min-width: 640px) 48vw, 92vw" />
-                </span>
-                <h2 className="h3 mt-4 decoration-brand decoration-4 underline-offset-4 group-hover:underline">{s.name}</h2>
-              </Link>
-              <p className="mt-2 leading-relaxed">{s.short}</p>
-            </li>
-          ))}
-        </ul>
+        <div className="wrap">
+          <h2 className="d2 mb-10 lg:mb-14">Pick your problem</h2>
+          <ServiceCards />
+        </div>
       </section>
-      <QuoteBand title="Not sure if we take it? Ask." />
+
+      <section className="border-t border-ink/15 py-20 lg:py-28"><div className="wrap"><ItemFinder /></div></section>
+
+      <section className="on-dark bg-studio text-white">
+        <div className="grid lg:grid-cols-[1fr_1.3fr]">
+          <Shot id={21} box="aspect-[4/3] lg:aspect-auto lg:min-h-[40rem]" drift position="60% 40%" sizes="(min-width: 1024px) 44vw, 100vw" />
+          <div className="flex flex-col justify-center px-5 py-16 md:px-10 lg:py-24 lg:pl-20 lg:pr-[max(2.5rem,calc((100vw-1360px)/2+2.5rem))]">
+            <h2 className="d2">Comes with every job</h2>
+            <dl className="mt-10 grid gap-x-10 gap-y-9 sm:grid-cols-2">
+              {included.map(([t, d]) => (
+                <div key={t} className="border-t-2 border-brand pt-4"><dt className="d3">{t}</dt><dd className="mt-2 text-white/80">{d}</dd></div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section className="section"><div className="wrap"><Process title="From pile to gone" /></div></section>
+      <ReviewQuotes title="Ask the neighbors" names={["Scott Campbell", "amanda browning"]} />
+      <FaqSection items={serviceFaqs} />
+      <QuoteBand title="Not sure? Just ask." photo={26} />
     </>
   );
 }

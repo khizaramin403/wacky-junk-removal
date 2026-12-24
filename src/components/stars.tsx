@@ -11,24 +11,29 @@ export function GoogleMark({ className = "size-5" }: { className?: string }) {
   );
 }
 
+export function Stars({ className = "h-4 w-20" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 100 20" className={className} role="img" aria-label="5 out of 5 stars">
+      {[0, 1, 2, 3, 4].map((i) => (
+        <path key={i} transform={`translate(${i * 20})`} fill="#fbbc05" d="m10 1 2.700 5.900 6.300.7-4.700 4.300 1.300 6.300L10 15l-5.600 3.200 1.300-6.300L1 7.600l6.300-.7z" />
+      ))}
+    </svg>
+  );
+}
+
 export function Rating({ className = "" }: { className?: string }) {
   return (
     <a
       href={site.google}
       target="_blank"
       rel="noopener noreferrer"
-      className={`inline-flex flex-wrap items-center gap-x-3 gap-y-1 font-semibold ${className}`}
+      className={`group inline-flex items-center gap-3 ${className}`}
     >
-      <span className="inline-flex items-center gap-2 rounded-[5px] bg-white px-2.5 py-1.5 text-ink">
-        <GoogleMark />
-        {site.rating}
-        <svg viewBox="0 0 100 20" className="h-4 w-20" aria-hidden="true">
-          {[0, 1, 2, 3, 4].map((i) => (
-            <path key={i} transform={`translate(${i * 20})`} fill="#fbbc05" d="m10 1 2.700 5.900 6.300.7-4.700 4.300 1.300 6.300L10 15l-5.600 3.200 1.300-6.300L1 7.600l6.300-.7z" />
-          ))}
-        </svg>
+      <span className="grid size-11 place-items-center rounded-full bg-white"><GoogleMark /></span>
+      <span className="leading-tight">
+        <span className="flex items-center gap-2 font-semibold">{site.rating} <Stars /></span>
+        <span className="text-base underline-offset-4 group-hover:underline">{site.reviewCount} Google reviews</span>
       </span>
-      <span className="underline underline-offset-4">{site.reviewCount} Google reviews</span>
     </a>
   );
 }

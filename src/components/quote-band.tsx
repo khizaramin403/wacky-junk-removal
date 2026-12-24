@@ -1,17 +1,26 @@
-import { site } from "@/data/site";
+import { ContactButtons } from "./contact-buttons";
+import { Shot } from "./photo";
 
-export function QuoteBand({ title = "Got something that needs to go?" }: { title?: string }) {
+/** Closing call to action on every page. */
+export function QuoteBand({
+  title = "Point at it. We'll load it.",
+  text = "Call, or text us a photo of the pile. Quotes are free and dumping is included.",
+  photo = 39,
+}: {
+  title?: string;
+  text?: string;
+  photo?: number;
+}) {
   return (
-    <section className="bg-brand">
-      <div className="wrap flex flex-col gap-7 py-14 md:flex-row md:items-center md:justify-between md:py-20">
-        <div>
-          <h2 className="h2 max-w-[16ch] text-white">{title}</h2>
-          <p className="mt-3 text-lg font-medium text-ink">Quotes are free. Open {site.hours}.</p>
+    <section className="on-dark relative overflow-hidden bg-brand text-white">
+      <div aria-hidden="true" className="diamond absolute -left-40 -top-52 w-[52rem] opacity-15 [filter:brightness(0)_invert(1)]" />
+      <div className="wrap relative grid lg:grid-cols-[1.35fr_1fr] lg:gap-16">
+        <div className="flex flex-col justify-center py-20 lg:py-32">
+          <h2 className="d1">{title}</h2>
+          <p className="lead mt-6 max-w-[42ch]">{text}</p>
+          <ContactButtons tone="white" className="mt-9" />
         </div>
-        <div className="flex flex-col gap-3 sm:flex-row">
-          <a href={site.tel} className="btn btn-ink text-lg">Call {site.phone}</a>
-          <a href={site.sms} className="btn btn-white text-lg">Text us a photo</a>
-        </div>
+        <Shot id={photo} box="-mx-5 aspect-[4/3] md:-mx-10 lg:ml-0 lg:mr-[calc(-1*max(2.5rem,(100vw-1360px)/2+2.5rem))] lg:aspect-auto lg:min-h-[36rem]" position="50% 40%" sizes="(min-width: 1024px) 50vw, 100vw" />
       </div>
     </section>
   );

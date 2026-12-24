@@ -1,14 +1,19 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { PageHead } from "@/components/page-head";
-import { Photo } from "@/components/photo";
+import { ContactButtons } from "@/components/contact-buttons";
+import { FaqSection } from "@/components/faq";
+import { CheckIcon } from "@/components/icons";
+import { PageHero } from "@/components/page-hero";
+import { Shot } from "@/components/photo";
+import { Process } from "@/components/process";
 import { QuoteBand } from "@/components/quote-band";
-import { ReviewCard } from "@/components/review-card";
+import { ReviewQuotes } from "@/components/review-quotes";
+import { ServiceCards } from "@/components/service-cards";
 import { ShedStory } from "@/components/shed-story";
-import { reviewsBy } from "@/data/reviews";
+import { serviceFaqs } from "@/data/faqs";
+import { getPhoto } from "@/data/photos";
 import { services } from "@/data/services";
-import { site } from "@/data/site";
+import { site, smsWith } from "@/data/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -30,50 +35,52 @@ export default async function ServicePage({ params }: Props) {
   const { slug } = await params;
   const s = services.find((x) => x.slug === slug);
   if (!s) notFound();
-  const others = services.filter((x) => x.slug !== slug);
+  const [hero, ...jobs] = s.photos;
 
   return (
     <>
-      <PageHead title={s.name}><p>{s.intro}</p></PageHead>
+      <PageHero title={s.name} photo={hero}>
+        <p>{s.intro}</p>
+        <ContactButtons className="mt-8" sms={smsWith(`Hi, I'd like a free quote for: ${s.name.toLowerCase()}.\n`)} />
+      </PageHero>
+
       <section className="section">
-        <div className="wrap grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+        <div className="wrap grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           <div>
-            <h2 className="h2">What we take</h2>
-            <ul className="mt-6 border-t-4 border-ink text-lg">
-              {s.items.map((i) => (
-                <li key={i} className="flex items-center gap-3.5 border-b-2 border-concrete py-3.5">
-                  <span aria-hidden="true" className="size-2.5 shrink-0 rotate-45 bg-brand" />{i}
-                </li>
-              ))}
-            </ul>
-            <a href={site.tel} className="btn btn-ink mt-7">Call {site.phone}</a>
+            <h2 className="d2">What we take</h2>
+            <p className="lead mt-5 max-w-[34ch] text-mute">{s.short}</p>
           </div>
-          <div className="grid grid-cols-2 gap-2 sm:gap-3">
-            {s.photos.map((id) => (
-              <div key={id} className="relative aspect-[3/4] overflow-hidden rounded-[5px] bg-concrete">
-                <Photo id={id} sizes="(min-width: 1024px) 350px, 46vw" />
-              </div>
+          <ul className="border-t-2 border-ink">
+            {s.items.map((i) => (
+              <li key={i} className="d3 flex items-center justify-between gap-6 border-b border-ink/20 py-5">
+                {i}<CheckIcon className="size-7 shrink-0 text-brand" />
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
-      {slug === "shed-demolition" && (
-        <section className="section border-t-4 border-ink"><div className="wrap"><ShedStory /></div></section>
-      )}
-      <section className="section bg-concrete">
-        <div className="wrap">
-          <h2 className="h2">From our Google reviews</h2>
-          <div className="mt-8 grid items-start gap-3 md:grid-cols-2">
-            {reviewsBy(...s.reviewers).map((r) => <ReviewCard key={r.name} review={r} />)}
-          </div>
+
+      <section aria-label="Photos from our jobs" className="grid gap-2 bg-ink py-2 md:grid-cols-3">
+        {jobs.map((id) => (
+          <figure key={id} className="relative">
+            <Shot id={id} box="aspect-[4/5]" drift sizes="(min-width: 768px) 34vw, 100vw" />
+            <figcaption className="px-5 py-4 text-white/80">{getPhoto(id).alt}</figcaption>
+          </figure>
+        ))}
+      </section>
+
+      {slug === "shed-demolition" && <ShedStory />}
+
+      <section className="section"><div className="wrap"><Process /></div></section>
+      <ReviewQuotes title="From our Google reviews" names={s.reviewers} />
+      <FaqSection items={serviceFaqs} />
+
+      <section aria-labelledby="others" className="section bg-fog pt-0!">
+        <div className="wrap pt-20 lg:pt-28">
+          <h2 id="others" className="d2 mb-10 lg:mb-14">While we&apos;re there</h2>
+          <ServiceCards except={slug} />
         </div>
       </section>
-      <nav aria-label="Other services" className="wrap py-14">
-        <h2 className="h3">We also do</h2>
-        <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-3 text-lg">
-          {others.map((o) => <li key={o.slug}><Link className="link" href={`/services/${o.slug}`}>{o.name}</Link></li>)}
-        </ul>
-      </nav>
       <QuoteBand />
     </>
   );

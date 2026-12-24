@@ -1,60 +1,88 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { nav, site } from "@/data/site";
+import { CloseIcon, MenuIcon, PhoneIcon } from "./icons";
 import { Logo } from "./logo";
-
-// Ant Design's drawer is only downloaded when someone reaches for the menu.
-const loadDrawer = () => import("./menu-drawer");
-const MenuDrawer = dynamic(loadDrawer, { ssr: false });
 
 export function Header() {
   const path = usePathname();
-  const [open, setOpen] = useState(false);
-  const [used, setUsed] = useState(false);
+  const menu = useRef<HTMLDialogElement>(null);
+  const [solid, setSolid] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setSolid(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const current = (href: string) => (path.startsWith(href) ? "page" as const : undefined);
 
   return (
-    <header className="sticky top-0 z-40 border-b-4 border-ink bg-white">
-      <div className="wrap flex h-[4.5rem] items-center justify-between gap-4">
+    <header
+      className={`on-dark fixed inset-x-0 top-0 z-40 text-white transition-colors duration-300 ${solid ? "bg-ink" : "bg-transparent"}`}
+    >
+      <div className="wrap flex h-20 items-center justify-between gap-6">
         <Logo />
-        <nav aria-label="Main" className="hidden items-center gap-6 lg:flex">
+        <nav aria-label="Main" className="hidden items-center gap-7 xl:flex">
           {nav.map((n) => (
             <Link
               key={n.href}
               href={n.href}
-              aria-current={path.startsWith(n.href) ? "page" : undefined}
-              className="border-b-[3px] border-transparent py-1 font-medium hover:border-ink aria-[current=page]:border-brand"
+              aria-current={current(n.href)}
+              className="relative py-2 font-medium after:absolute after:inset-x-0 after:bottom-0.5 after:h-[3px] after:origin-left after:scale-x-0 after:bg-brand after:transition-transform after:duration-300 hover:after:scale-x-100 aria-[current=page]:after:scale-x-100"
             >
               {n.label}
             </Link>
           ))}
         </nav>
-        <div className="flex items-center gap-2">
-          <a href={site.tel} className="btn btn-ink hidden sm:inline-flex">
-            Call {site.phone}
+        <div className="flex items-center gap-1">
+          <a href={site.tel} className="btn btn-red hidden min-h-12 px-5 sm:inline-flex">
+            <PhoneIcon /> {site.phone}
           </a>
           <button
             type="button"
             aria-label="Open menu"
-            aria-expanded={open}
-            onPointerEnter={loadDrawer}
-            onFocus={loadDrawer}
-            onClick={() => {
-              setUsed(true);
-              setOpen(true);
-            }}
-            className="grid size-12 place-items-center rounded-[5px] hover:bg-concrete lg:hidden"
+            aria-haspopup="dialog"
+            onClick={() => menu.current?.showModal()}
+            className="grid size-12 place-items-center xl:hidden"
           >
-            <svg viewBox="0 0 24 24" className="size-7" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden="true">
-              <path d="M3 6h18M3 12h18M3 18h18" />
-            </svg>
+            <MenuIcon />
           </button>
         </div>
       </div>
-      {used && <MenuDrawer open={open} onClose={() => setOpen(false)} path={path} />}
+
+      <dialog ref={menu} aria-label="Menu" className="sheet on-dark bg-ink text-white">
+        <div className="flex min-h-full flex-col">
+          <div className="wrap flex h-20 shrink-0 items-center justify-between">
+            <span onClick={() => menu.current?.close()}><Logo /></span>
+            <button type="button" aria-label="Close menu" onClick={() => menu.current?.close()} className="grid size-12 place-items-center">
+              <CloseIcon />
+            </button>
+          </div>
+          <nav aria-label="Mobile" className="wrap grid flex-1 content-center py-4">
+            {nav.map((n) => (
+              <Link
+                key={n.href}
+                href={n.href}
+                onClick={() => menu.current?.close()}
+                aria-current={current(n.href)}
+                className="border-b border-white/15 py-3 font-display text-[clamp(2.1rem,7vh,3.5rem)] leading-none hover:text-white/70 aria-[current=page]:text-[#ff5a5f]"
+              >
+                {n.label}
+              </Link>
+            ))}
+          </nav>
+          <div className="wrap grid gap-3 pb-6 sm:grid-cols-2">
+            <a href={site.tel} className="btn btn-red">Call {site.phone}</a>
+            <a href={site.sms} className="btn btn-line">Text us</a>
+            <p className="text-white/70">Open {site.hours}</p>
+          </div>
+        </div>
+      </dialog>
     </header>
   );
 }

@@ -7,11 +7,14 @@ export function Photo({
   sizes,
   eager = false,
   className = "",
+  position,
 }: {
   id: number;
   sizes: string;
   eager?: boolean;
   className?: string;
+  /** CSS object-position, for keeping the subject in a tight crop. */
+  position?: string;
 }) {
   const p = getPhoto(id);
   return (
@@ -20,8 +23,23 @@ export function Photo({
       alt={p.alt}
       fill
       sizes={sizes}
-      preload={eager}
+      loading={eager ? "eager" : "lazy"}
+      fetchPriority={eager ? "high" : undefined}
+      style={position ? { objectPosition: position } : undefined}
       className={`object-cover ${className}`}
     />
+  );
+}
+
+/** A photo in its own box. */
+export function Shot({
+  box = "aspect-[3/4]",
+  drift = false,
+  ...photo
+}: React.ComponentProps<typeof Photo> & { box?: string; drift?: boolean }) {
+  return (
+    <div className={`relative overflow-hidden bg-fog ${drift ? "drift" : ""} ${box}`}>
+      <Photo {...photo} />
+    </div>
   );
 }

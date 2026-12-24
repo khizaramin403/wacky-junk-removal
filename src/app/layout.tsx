@@ -6,14 +6,14 @@ import { Header } from "@/components/header";
 import { site } from "@/data/site";
 import "./globals.css";
 
-const rubik = localFont({
-  src: "../fonts/rubik.woff2",
-  variable: "--font-rubik",
-  weight: "300 900",
+const switzer = localFont({
+  src: "../fonts/switzer.woff2",
+  variable: "--font-switzer",
+  weight: "100 900",
 });
-const bowlby = localFont({
-  src: "../fonts/bowlby-one.woff2",
-  variable: "--font-bowlby",
+const tanker = localFont({
+  src: "../fonts/tanker.woff2",
+  variable: "--font-tanker",
   weight: "400",
 });
 
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   openGraph: { type: "website", siteName: site.name, locale: "en_US" },
 };
 
-export const viewport: Viewport = { themeColor: "#da4444" };
+export const viewport: Viewport = { themeColor: "#2a2a32" };
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -50,9 +50,9 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${rubik.variable} ${bowlby.variable} antialiased`}>
-      <body className="pb-16 md:pb-0">
-        <a href="#main" className="btn btn-ink sr-only z-50 focus:not-sr-only focus:fixed focus:left-3 focus:top-3">
+    <html lang="en" className={`${switzer.variable} ${tanker.variable} antialiased`}>
+      <body className="pb-14 md:pb-0">
+        <a href="#main" className="btn btn-red sr-only z-60 focus:not-sr-only focus:fixed focus:left-3 focus:top-3">
           Skip to content
         </a>
         <Header />

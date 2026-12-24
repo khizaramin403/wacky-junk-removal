@@ -7,9 +7,13 @@ export const site = {
   street: "1821 S 37th St",
   city: "Temple, TX 76504",
   hours: "8 am to 7 pm, 7 days a week",
+  // Used for the live "open now" note. Hours are Temple, TX time.
+  opens: 8,
+  closes: 19,
   google: "https://share.google/MCaiNRVkfbnkae7Bt",
   directions:
     "https://www.google.com/maps/dir/?api=1&destination=1821+S+37th+St,+Temple,+TX+76504",
+  map: "https://www.google.com/maps?q=1821+S+37th+St,+Temple,+TX+76504&z=12&output=embed",
   // Update these two from the Google listing now and then.
   rating: "5.0",
   reviewCount: 179,
@@ -17,9 +21,9 @@ export const site = {
 
 export const nav = [
   { href: "/services", label: "Services" },
+  { href: "/trailer-rental", label: "Trailer rental" },
   { href: "/gallery", label: "Gallery" },
   { href: "/reviews", label: "Reviews" },
-  { href: "/trailer-rental", label: "Trailer rental" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];

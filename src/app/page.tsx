@@ -1,100 +1,119 @@
+import Image from "next/image";
 import Link from "next/link";
-import { Photo } from "@/components/photo";
+import { ContactButtons } from "@/components/contact-buttons";
+import { FaqSection } from "@/components/faq";
+import { JunkBand } from "@/components/junk-band";
+import { Shot } from "@/components/photo";
+import { Process } from "@/components/process";
 import { QuoteBand } from "@/components/quote-band";
+import { QuoteBuilder } from "@/components/quote-builder";
 import { ReviewWall } from "@/components/review-wall";
+import { ServicesIndex } from "@/components/services-index";
 import { ShedStory } from "@/components/shed-story";
-import { Rating } from "@/components/stars";
-import { TrailerLoader } from "@/components/trailer-loader";
-import { TextLoop } from "@/components/ui/text-loop";
-import { services } from "@/data/services";
+import { Rating, Stars } from "@/components/stars";
+import { homeFaqs } from "@/data/faqs";
+import { getPhoto } from "@/data/photos";
+import { reviewsBy } from "@/data/reviews";
 import { site } from "@/data/site";
 
+const facts = [
+  ["Free quotes", "Call, or text a photo"],
+  ["Dumping included", "Trash and dump runs are covered"],
+  ["Open every day", "8 am to 7 pm, all week"],
+  ["Licensed and insured", "Family owned, in Temple"],
+];
+
 export default function Home() {
+  const walter = getPhoto(1);
+  const [laura] = reviewsBy("Laura Sulak");
   return (
     <>
-      <section className="overflow-x-clip bg-brand">
-        <div className="wrap grid gap-10 py-10 md:py-14 lg:grid-cols-[1fr_1.05fr] lg:items-center lg:gap-14">
-          <div>
-            <h1 className="h1 text-white">
-              <span className="sr-only">We make clutter go away.</span>
-              <span aria-hidden="true">
-                We make
-                <TextLoop words={["clutter", "couches", "hot tubs", "old sheds"]} />
-                go away.
-              </span>
-            </h1>
-            <p className="mt-5 max-w-[44ch] text-lg font-medium leading-relaxed md:text-xl">
-              Family-owned junk removal in Temple, TX and surrounding areas. No job is too small or too large, and quotes are free.
-            </p>
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-              <a href={site.tel} className="btn btn-ink text-lg">Call {site.phone}</a>
-              <a href={site.sms} className="btn btn-white text-lg">Text us</a>
-            </div>
-            <Rating className="mt-7" />
-            <p className="mt-4 font-medium">Licensed and insured. Open {site.hours}.</p>
-          </div>
-          <TrailerLoader />
+      <section className="on-dark relative overflow-hidden bg-studio text-white">
+        {/* The portrait's own grey backdrop runs into the section colour. */}
+        <div className="absolute inset-y-0 right-0 hidden w-[69.5%] max-w-[1300px] [mask-image:linear-gradient(90deg,transparent,#000_22%)] lg:block">
+          <Image src={walter.src} alt="Walter from Wacky Junk Removal, holding up one finger" fill loading="eager" fetchPriority="high" sizes="(min-width: 1024px) 75vw, 1px" className="object-cover object-[35%_30%] xl:object-[0%_30%]" />
         </div>
-      </section>
-
-      <section aria-label="Recent loads" className="grid grid-cols-3 gap-1 bg-ink py-1 md:grid-cols-6">
-        {[38, 14, 34, 25, 24, 16].map((id) => (
-          <div key={id} className="relative aspect-[3/4]">
-            <Photo id={id} sizes="(min-width: 768px) 17vw, 34vw" />
-          </div>
-        ))}
-      </section>
-
-      <section className="section">
-        <div className="wrap grid gap-8 lg:grid-cols-[0.8fr_1.4fr] lg:gap-16">
-          <div>
-            <h2 className="h2">What we haul</h2>
-            <p className="mt-4 max-w-[40ch] text-lg leading-relaxed">
-              Everything you can imagine. If it isn&apos;t listed, call and ask.
-            </p>
-          </div>
-          <ul className="border-t-4 border-ink">
-            {services.map((s) => (
-              <li key={s.slug} className="border-b-2 border-ink">
-                <Link href={`/services/${s.slug}`} className="group grid gap-1.5 py-5 sm:grid-cols-2 sm:gap-6">
-                  <span className="h3 decoration-brand decoration-4 underline-offset-4 group-hover:underline">{s.name}</span>
-                  <span className="leading-relaxed">{s.short}</span>
-                </Link>
-              </li>
+        <div className="wrap relative z-10 flex flex-col justify-center pt-28 lg:min-h-[min(54rem,calc(100svh-6.5rem))] lg:pb-16">
+          <h1 className="font-display text-[clamp(5.25rem,11.8vw,11.9rem)] leading-[0.82]">One call.<br />All gone.</h1>
+          <p className="lead mt-7 max-w-[34ch] text-white/90">
+            Family-owned junk removal in Temple, TX and surrounding areas. No job too small or too large.
+          </p>
+          <ContactButtons className="mt-8" />
+          <Rating className="mt-8 self-start" />
+        </div>
+        <div className="relative -mt-6 aspect-[4/5] md:-mt-40 md:aspect-[4/3] [mask-image:linear-gradient(180deg,transparent,#000_22%)] lg:hidden">
+          <Image src={walter.src} alt="Walter from Wacky Junk Removal, holding up one finger" fill loading="eager" sizes="(min-width: 1024px) 1px, 170vw" className="object-cover object-[52%_50%]" />
+        </div>
+        <div className="relative bg-ink">
+          <ul className="wrap grid grid-cols-2 gap-x-6 gap-y-6 py-7 lg:grid-cols-4">
+            {facts.map(([a, b]) => (
+              <li key={a}><span className="block text-lg font-semibold leading-tight">{a}</span><span className="mt-1 block text-base leading-snug text-white/70">{b}</span></li>
             ))}
           </ul>
         </div>
       </section>
 
-      <section className="section bg-concrete">
-        <div className="wrap"><ShedStory /></div>
-      </section>
-
-      <section className="section on-dark bg-ink text-white">
-        <div className="wrap">
-          <div className="flex flex-wrap items-end justify-between gap-5">
-            <h2 className="h2 max-w-[16ch]">What Temple says about Walter</h2>
-            <Rating />
-          </div>
-        </div>
-        <div className="mt-9"><ReviewWall /></div>
-        <div className="wrap mt-6"><Link href="/reviews" className="link">Read the full reviews</Link></div>
-      </section>
-
       <section className="section">
-        <div className="wrap grid items-center gap-8 md:grid-cols-2 md:gap-14">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[5px]">
-            <Photo id={3} sizes="(min-width: 768px) 560px, 92vw" />
+        <div className="wrap">
+          <div className="mb-12 grid gap-5 lg:mb-16 lg:grid-cols-[1.25fr_1fr] lg:items-end lg:gap-20">
+            <h2 className="d2">What we haul</h2>
+            <p className="lead max-w-[40ch] text-mute">Everything you can imagine. If it isn&apos;t listed here, call and ask. We do it all.</p>
           </div>
+          <ServicesIndex />
+        </div>
+      </section>
+
+      <JunkBand />
+
+      <section className="section bg-fog"><div className="wrap"><Process /></div></section>
+
+      <ShedStory />
+
+      <section className="section on-dark bg-brand text-white" id="quote">
+        <div className="wrap">
+          <div className="mb-10 grid gap-5 lg:mb-14 lg:grid-cols-[1.35fr_1fr] lg:items-end lg:gap-16">
+            <h2 className="d2">What needs to go?</h2>
+            <p className="lead max-w-[40ch]">Tap it. We&apos;ll write the text message, you press send.</p>
+          </div>
+          <QuoteBuilder />
+        </div>
+      </section>
+
+      <section className="section overflow-hidden bg-fog">
+        <div className="wrap grid gap-10 lg:grid-cols-[1.6fr_1fr] lg:items-end lg:gap-20">
+          <figure>
+            <Stars className="h-8 w-40" />
+            <blockquote className="mt-6 font-display text-[clamp(2.1rem,1.2rem+3.4vw,4.5rem)] leading-[1]">
+              “Did exactly what he said he would.”
+            </blockquote>
+            <figcaption className="mt-5"><span className="font-semibold">{laura.name}</span> <span className="text-mute">on a house move-out, {laura.when}</span></figcaption>
+          </figure>
           <div>
-            <h2 className="h2">Rather load it yourself?</h2>
-            <p className="mt-4 max-w-[46ch] text-lg leading-relaxed">
-              Rent our dump trailer and fill it over the weekend. Or let us do the lifting and save yourself the labor.
+            <p className="font-display text-[clamp(6rem,11vw,11rem)] leading-[0.8] text-brand">{site.rating}</p>
+            <p className="lead mt-4">from {site.reviewCount} reviews on Google</p>
+            <Link href="/reviews" className="link mt-3 inline-block">Read the reviews</Link>
+          </div>
+        </div>
+        <div className="mt-14"><ReviewWall /></div>
+      </section>
+
+      <section className="on-dark bg-studio text-white">
+        <div className="grid lg:grid-cols-2">
+          <div className="grid grid-cols-2">
+            <Shot id={3} box="aspect-[3/4] lg:aspect-auto lg:min-h-[46rem]" position="50% 47%" sizes="(min-width: 1024px) 25vw, 50vw" />
+            <Shot id={4} box="aspect-[3/4] lg:aspect-auto" position="50% 50%" sizes="(min-width: 1024px) 25vw, 50vw" />
+          </div>
+          <div className="flex flex-col justify-center px-5 py-16 md:px-10 lg:px-20">
+            <h2 className="d2 max-w-[10ch]">Rather load it yourself?</h2>
+            <p className="lead mt-6 max-w-[42ch] text-white/85">
+              Rent the dump trailer and fill it over the weekend. Or let us do the work and save yourself the labor.
             </p>
-            <Link href="/trailer-rental" className="btn btn-ink mt-6">See trailer rental</Link>
+            <Link href="/trailer-rental" className="btn btn-white mt-8 self-start text-lg">Rent the trailer</Link>
           </div>
         </div>
       </section>
+
+      <FaqSection items={homeFaqs} />
       <QuoteBand />
     </>
   );

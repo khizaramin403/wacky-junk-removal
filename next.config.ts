@@ -12,7 +12,7 @@ const localPhotos = Object.keys(photos).every((id) =>
 const nextConfig: NextConfig = {
   env: { NEXT_PUBLIC_LOCAL_PHOTOS: localPhotos ? "1" : "" },
   images: {
-    formats: ["image/avif", "image/webp"],
+    formats: ["image/webp"],
     minimumCacheTTL: 2678400,
     remotePatterns: [
       { protocol: "https", hostname: "primary.jwwb.nl", pathname: "/public/**" },

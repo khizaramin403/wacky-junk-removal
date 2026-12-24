@@ -1,21 +1,28 @@
-"use client";
+import type { FaqItem } from "@/data/faqs";
+import { ContactButtons } from "./contact-buttons";
+import { PlusIcon } from "./icons";
 
-import { Collapse } from "antd";
-import { AntdShell } from "./antd-shell";
-
-export function Faq({ items }: { items: { q: string; a: string }[] }) {
+export function FaqSection({ items, title = "Before you call", className = "" }: { items: FaqItem[]; title?: string; className?: string }) {
   return (
-    <AntdShell>
-      <Collapse
-        size="large"
-        defaultActiveKey={["0"]}
-        items={items.map((f, i) => ({
-          key: String(i),
-          label: <span className="font-semibold">{f.q}</span>,
-          children: <p className="max-w-[65ch] text-base leading-relaxed">{f.a}</p>,
-          forceRender: true,
-        }))}
-      />
-    </AntdShell>
+    <section className={`section ${className}`}>
+      <div className="wrap grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+        <div className="lg:sticky lg:top-32 lg:self-start">
+          <h2 className="d2">{title}</h2>
+          <p className="lead mt-5 max-w-[34ch] text-mute">Something else on your mind? We answer the phone from 8 to 7, every day.</p>
+          <ContactButtons className="mt-7 lg:flex-col lg:items-start" textLabel="Text a question" />
+        </div>
+        <div className="border-t-2 border-ink">
+          {items.map((f, i) => (
+            <details key={f.q} name="faq" open={i === 0} className="faq border-b border-ink/20">
+              <summary className="flex items-center justify-between gap-6 py-6 text-xl font-semibold md:text-2xl">
+                {f.q}
+                <PlusIcon className="faq-x size-6 shrink-0 text-brand transition-transform duration-300" />
+              </summary>
+              <p className="lead max-w-[56ch] pb-7 text-mute">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
