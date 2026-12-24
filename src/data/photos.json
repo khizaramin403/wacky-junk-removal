@@ -1,0 +1,331 @@
+{
+ "0": {
+  "path": "8ugsfx/logo_white_background-2.jpg",
+  "w": 1200,
+  "h": 1343,
+  "cat": "brand",
+  "alt": "Wacky Junk Removal logo"
+ },
+ "1": {
+  "path": "bsptb5/jun101222-737.jpg",
+  "w": 1200,
+  "h": 900,
+  "cat": "crew",
+  "alt": "The owner of Wacky Junk Removal in a company hoodie"
+ },
+ "2": {
+  "path": "20261006_114524-high-ajrtyv.jpg",
+  "w": 1200,
+  "h": 2596,
+  "cat": "equipment",
+  "alt": "White pickup towing the black dump trailer"
+ },
+ "3": {
+  "path": "20260921_101354-high-844t0j.jpg",
+  "w": 1200,
+  "h": 2596,
+  "cat": "equipment",
+  "alt": "Black dump trailer with high sides"
+ },
+ "4": {
+  "path": "20260921_101453-high.jpg",
+  "w": 1200,
+  "h": 2596,
+  "cat": "equipment",
+  "alt": "Dump trailer with its rear doors open"
+ },
+ "5": {
+  "path": "20260921_101508-high.jpg",
+  "w": 1200,
+  "h": 2596,
+  "cat": "equipment",
+  "alt": "Empty dump trailer bed, ready to load"
+ },
+ "6": {
+  "path": "29bwsv/20210119_163741.jpg",
+  "w": 1200,
+  "h": 1600,
+  "cat": "before",
+  "alt": "Pile of furniture and boxes waiting beside the truck"
+ },
+ "8": {
+  "path": "da64ws/image-5.png",
+  "w": 1200,
+  "h": 1600,
+  "cat": "equipment",
+  "alt": "White enclosed trailer"
+ },
+ "9": {
+  "path": "eb2irp/screenshot_20240225-133050_gallery.jpg",
+  "w": 720,
+  "h": 1560,
+  "cat": "crew",
+  "alt": "Crew member clearing torn-out flooring into a bin"
+ },
+ "10": {
+  "path": "20241104_100828-high.jpg",
+  "w": 1200,
+  "h": 1600,
+  "cat": "before",
+  "alt": "Stack of torn-out wood flooring"
+ },
+ "11": {
+  "path": "sruj90/image-2.png",
+  "w": 1200,
+  "h": 1600,
+  "cat": "loads",
+  "alt": "Trailer packed with mixed household junk"
+ },
+ "12": {
+  "path": "t2a1dt/image-3.png",
+  "w": 1200,
+  "h": 1600,
+  "cat": "equipment",
+  "alt": "Red high-sided trailer, empty"
+ },
+ "13": {
+  "path": "96te9y/image-4.png",
+  "w": 1200,
+  "h": 1600,
+  "cat": "loads",
+  "alt": "Trailer full of old wooden furniture"
+ },
+ "14": {
+  "path": "k0g0nh/20230728_111317.jpg",
+  "w": 1200,
+  "h": 1600,
+  "cat": "before",
+  "alt": "Old hot tub ready for removal"
+ },
+ "15": {
+  "path": "707bi1/20210201_134530.jpg",
+  "w": 1200,
+  "h": 1600,
+  "cat": "before",
+  "alt": "Broken doors and drywall in a yard"
+ },
+ "16": {
+  "path": "3w7jxc/20220322_125659.jpg",
+  "w": 1200,
+  "h": 1600,
+  "cat": "before",
+  "alt": "Sofas and cushions stacked for pickup"
+ },
+ "17": {
+  "path": "z67kgw/image-6.png",
+  "w": 1200,
+  "h": 1600,
+  "cat": "loads",
+  "alt": "Trailer loaded with boxes"
+ },
+ "18": {
+  "path": "rubmt9/20210201_133133.jpg",
+  "w": 1200,
+  "h": 1600,
+  "cat": "before",
+  "alt": "Old appliances in a yard before haul-away"
+ },
+ "19": {
+  "path": "ilqgfb/20211204_085351.jpg",
+  "w": 1200,
+  "h": 1600,
+  "cat": "demolition",
+  "alt": "Pile of lumber left from a demolition"
+ },
+ "20": {
+  "path": "ifoolt/image-7.png",
+  "w": 1200,
+  "h": 1600,
+  "cat": "loads",
+  "alt": "Trailer loaded with boxes and bags"
+ },
+ "21": {
+  "path": "2mcv21/IMG_20210108_084116_666.jpg",
+  "w": 1200,
+  "h": 1200,
+  "cat": "crew",
+  "alt": "Crew member in a hard hat with an old generator"
+ },
+ "22": {
+  "path": "5zpji0/20220523_132609.jpg",
+  "w": 1200,
+  "h": 1600,
+  "cat": "before",
+  "alt": "Construction debris piled in front of a house"
+ },
+ "23": {
+  "path": "xqw3xq/20210102_151255.jpg",
+  "w": 1200,
+  "h": 1600,
+  "cat": "equipment",
+  "alt": "Red flatbed trailer"
+ },
+ "24": {
+  "path": "9irhxb/image-8.png",
+  "w": 1200,
+  "h": 1600,
+  "cat": "loads",
+  "alt": "Loaded red trailer behind the truck"
+ },
+ "25": {
+  "path": "tu1jlt/20210102_151648.jpg",
+  "w": 1200,
+  "h": 1600,
+  "cat": "crew",
+  "alt": "Crew member clearing a pile of scrap lumber"
+ },
+ "26": {
+  "path": "el86pd/20210120_103256.jpg",
+  "w": 1200,
+  "h": 1600,
+  "cat": "crew",
+  "alt": "Crew member standing on a full truck bed"
+ },
+ "27": {
+  "path": "cvqok8/20210202_080123.jpg",
+  "w": 1200,
+  "h": 1600,
+  "cat": "loads",
+  "alt": "Truck bed full of hoses and scrap"
+ },
+ "29": {
+  "path": "0bvtwq/20210419_090321.jpg",
+  "w": 1200,
+  "h": 1600,
+  "cat": "demolition",
+  "alt": "Old white shed before demolition"
+ },
+ "30": {
+  "path": "uw8w6l/20210419_103638.jpg",
+  "w": 1200,
+  "h": 1600,
+  "cat": "demolition",
+  "alt": "The same shed with its siding stripped off"
+ },
+ "31": {
+  "path": "kmzdfn/20210419_133959.jpg",
+  "w": 1200,
+  "h": 1600,
+  "cat": "demolition",
+  "alt": "The shed taken down to its bare frame"
+ },
+ "32": {
+  "path": "5fu4pt/20210420_095253.jpg",
+  "w": 1200,
+  "h": 1600,
+  "cat": "demolition",
+  "alt": "Clear lawn after the shed was removed"
+ },
+ "33": {
+  "path": "6amefp/20210309_155705.jpg",
+  "w": 1200,
+  "h": 1600,
+  "cat": "demolition",
+  "alt": "Collapsed metal shed"
+ },
+ "34": {
+  "path": "au3bi0/image-9.png",
+  "w": 1200,
+  "h": 1600,
+  "cat": "loads",
+  "alt": "Armchair, couch and mattress in the trailer"
+ },
+ "35": {
+  "path": "sjcsug/20210215_135215.jpg",
+  "w": 1200,
+  "h": 1600,
+  "cat": "loads",
+  "alt": "Old door and panels in the trailer"
+ },
+ "36": {
+  "path": "o5g65v/20210212_112035.jpg",
+  "w": 1200,
+  "h": 1600,
+  "cat": "loads",
+  "alt": "Old car on the flatbed trailer"
+ },
+ "37": {
+  "path": "wwews9/20210106_114405.jpg",
+  "w": 1200,
+  "h": 1600,
+  "cat": "crew",
+  "alt": "Two crew members carrying a generator"
+ },
+ "38": {
+  "path": "c23tju/image-10.png",
+  "w": 1200,
+  "h": 1600,
+  "cat": "loads",
+  "alt": "Trailer stacked high with household clutter"
+ },
+ "39": {
+  "path": "r5zq1s/20210102_150227.jpg",
+  "w": 1200,
+  "h": 1600,
+  "cat": "crew",
+  "alt": "Crew member taking a break on the tailgate"
+ },
+ "40": {
+  "path": "dxu8v1/20210309_085853.jpg",
+  "w": 1200,
+  "h": 1600,
+  "cat": "loads",
+  "alt": "Trailer full of cardboard and panels"
+ },
+ "41": {
+  "path": "4gfwaa/20210218_160628.jpg",
+  "w": 1200,
+  "h": 1600,
+  "cat": "loads",
+  "alt": "Trailer full of cardboard boxes"
+ },
+ "42": {
+  "path": "t5ph7d/image-11.png",
+  "w": 1200,
+  "h": 1600,
+  "cat": "loads",
+  "alt": "Trailer loaded with appliances and scrap metal"
+ },
+ "43": {
+  "path": "ftgxo6/image-12.png",
+  "w": 1200,
+  "h": 1600,
+  "cat": "loads",
+  "alt": "Trailer full of bagged trash"
+ },
+ "44": {
+  "path": "6iucjl/20210307_102720.jpg",
+  "w": 1200,
+  "h": 1600,
+  "cat": "loads",
+  "alt": "Large appliance in the truck bed"
+ },
+ "45": {
+  "path": "1958yh/20210223_144505.jpg",
+  "w": 1200,
+  "h": 1600,
+  "cat": "loads",
+  "alt": "Trailer loaded outside a house"
+ },
+ "47": {
+  "path": "ithtq4/image-13.png",
+  "w": 1200,
+  "h": 1600,
+  "cat": "loads",
+  "alt": "Night haul of scrap wood"
+ },
+ "48": {
+  "path": "ba4oa9/image-14.png",
+  "w": 1200,
+  "h": 1600,
+  "cat": "loads",
+  "alt": "Trailer loaded with rope, tarps and boxes"
+ },
+ "49": {
+  "path": "6fytzq/20210219_204507.jpg",
+  "w": 1200,
+  "h": 1600,
+  "cat": "loads",
+  "alt": "Trailer stacked with boxes after dark"
+ }
+}

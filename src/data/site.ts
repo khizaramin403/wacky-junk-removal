@@ -1,0 +1,28 @@
+export const site = {
+  name: "Wacky Junk Removal",
+  url: "https://www.wackyjunkremoval.com",
+  phone: "254-581-5854",
+  tel: "tel:+12545815854",
+  sms: "sms:+12545815854",
+  street: "1821 S 37th St",
+  city: "Temple, TX 76504",
+  hours: "8 am to 7 pm, 7 days a week",
+  google: "https://share.google/MCaiNRVkfbnkae7Bt",
+  directions:
+    "https://www.google.com/maps/dir/?api=1&destination=1821+S+37th+St,+Temple,+TX+76504",
+  // Update these two from the Google listing now and then.
+  rating: "5.0",
+  reviewCount: 179,
+};
+
+export const nav = [
+  { href: "/services", label: "Services" },
+  { href: "/gallery", label: "Gallery" },
+  { href: "/reviews", label: "Reviews" },
+  { href: "/trailer-rental", label: "Trailer rental" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+];
+
+export const smsWith = (body: string) =>
+  `${site.sms}?&body=${encodeURIComponent(body)}`;
