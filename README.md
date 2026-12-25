@@ -55,7 +55,7 @@ Then open http://localhost:3000.
 | `npm start` | Serve the production build |
 | `npm run lint` | Run ESLint |
 | `npm run typecheck` | Check types |
-| `npm run photos` | Download the job photos into `public/photos` (already included) |
+| `npm run photos` | Download the job photos into `public/photos` as WebP (already included) |
 
 ## Where to change things
 

@@ -6,7 +6,7 @@ import photos from "./src/data/photos.json";
 // Once `npm run photos` has saved every photo to public/photos, the site serves
 // its own copies. Until then it loads them from the current Webador site.
 const localPhotos = Object.keys(photos).every((id) =>
-  existsSync(join(process.cwd(), "public", "photos", `${id}.jpg`)),
+  existsSync(join(process.cwd(), "public", "photos", `${id}.webp`)),
 );
 
 const nextConfig: NextConfig = {

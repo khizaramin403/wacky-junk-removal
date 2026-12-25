@@ -17,7 +17,7 @@ export function getPhoto(id: number) {
     alt: p.alt,
     width: p.w,
     height: p.h,
-    src: local ? `/photos/${id}.jpg` : `${base}${p.path}?enable-io=true&width=1200`,
+    src: local ? `/photos/${id}.webp` : `${base}${p.path}?enable-io=true&width=1200`,
   };
 }
 export type SitePhoto = ReturnType<typeof getPhoto>;
