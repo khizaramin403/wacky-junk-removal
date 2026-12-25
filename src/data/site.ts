@@ -20,6 +20,7 @@ export const site = {
 };
 
 export const nav = [
+  { href: "/", label: "Home" },
   { href: "/services", label: "Services" },
   { href: "/trailer-rental", label: "Trailer rental" },
   { href: "/gallery", label: "Gallery" },

@@ -35,23 +35,23 @@ export function WeekendPicker() {
   return (
     <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
       <fieldset>
-        <legend className="text-lg font-semibold">Which weekend?</legend>
-        <div className="mt-4 grid min-h-[17rem] grid-cols-2 content-start gap-2 sm:grid-cols-4">
+        <legend className="font-medium">Which weekend?</legend>
+        <div className="mt-4 grid min-h-[9.5rem] grid-cols-2 content-start gap-2 sm:grid-cols-4">
           {day && nextWeekends(day).map((w) => (
-            <button key={w.label} type="button" aria-pressed={pick === w.label} onClick={() => setPick(pick === w.label ? null : w.label)} className="flex min-h-32 flex-col justify-between bg-white/10 p-4 text-left transition-colors hover:bg-white/20 aria-pressed:bg-white aria-pressed:text-ink">
-              <span className="text-base opacity-80">Sat to Sun</span>
-              <span className="font-display text-4xl leading-none">{w.sat}</span>
+            <button key={w.label} type="button" aria-pressed={pick === w.label} onClick={() => setPick(pick === w.label ? null : w.label)} className="flex min-h-18 rounded-[3px] flex-col justify-between bg-white/10 p-3 text-left transition-colors hover:bg-white/20 aria-pressed:bg-white aria-pressed:text-ink">
+              <span className="text-sm opacity-75">Sat to Sun</span>
+              <span className="text-xl font-medium leading-none tracking-tight">{w.sat}</span>
             </button>
           ))}
         </div>
       </fieldset>
       <div className="flex flex-col">
-        <label className="grid gap-3 text-lg font-semibold">
+        <label className="grid gap-3 font-medium">
           What are you loading?
           <input value={load} onChange={(e) => setLoad(e.target.value)} placeholder="Garage clutter, old fence, brush" className="field font-normal" />
         </label>
-        <a href={smsWith(message)} className="btn btn-white mt-6 text-lg"><ChatIcon /> {pick ? `Ask about ${pick}` : "Ask about the trailer"}</a>
-        <a href={site.tel} className="btn btn-line mt-3 text-lg"><PhoneIcon /> Call {site.phone}</a>
+        <a href={smsWith(message)} className="btn btn-white mt-5"><ChatIcon /> {pick ? `Ask about ${pick}` : "Ask about the trailer"}</a>
+        <a href={site.tel} className="btn btn-line mt-2.5"><PhoneIcon /> Call {site.phone}</a>
         <p className="mt-4 text-white/85">This sends us a text with your dates. We&apos;ll reply to say if the trailer is free and what it costs.</p>
       </div>
     </div>

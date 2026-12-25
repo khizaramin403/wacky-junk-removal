@@ -33,21 +33,21 @@ export default function Services() {
 
       <section className="section">
         <div className="wrap">
-          <h2 className="d2 mb-10 lg:mb-14">Pick your problem</h2>
+          <h2 className="d2 mb-7">Pick your problem</h2>
           <ServiceCards />
         </div>
       </section>
 
-      <section className="border-t border-ink/15 py-20 lg:py-28"><div className="wrap"><ItemFinder /></div></section>
+      <section className="border-t border-ink/15 py-12 lg:py-16"><div className="wrap"><ItemFinder /></div></section>
 
       <section className="on-dark bg-studio text-white">
         <div className="grid lg:grid-cols-[1fr_1.3fr]">
-          <Shot id={21} box="aspect-[4/3] lg:aspect-auto lg:min-h-[40rem]" drift position="60% 40%" sizes="(min-width: 1024px) 44vw, 100vw" />
-          <div className="flex flex-col justify-center px-5 py-16 md:px-10 lg:py-24 lg:pl-20 lg:pr-[max(2.5rem,calc((100vw-1360px)/2+2.5rem))]">
+          <Shot id={21} box="aspect-[4/3] lg:aspect-auto lg:min-h-[26rem]" drift position="60% 40%" sizes="(min-width: 1024px) 44vw, 100vw" />
+          <div className="flex flex-col justify-center px-5 py-12 md:px-10 lg:py-14 lg:pl-16 lg:pr-[max(2.5rem,calc((100vw-var(--page))/2+2.5rem))]">
             <h2 className="d2">Comes with every job</h2>
-            <dl className="mt-10 grid gap-x-10 gap-y-9 sm:grid-cols-2">
+            <dl className="mt-7 grid gap-x-10 gap-y-6 sm:grid-cols-2">
               {included.map(([t, d]) => (
-                <div key={t} className="border-t-2 border-brand pt-4"><dt className="d3">{t}</dt><dd className="mt-2 text-white/80">{d}</dd></div>
+                <div key={t} className="border-t border-white/25 pt-3"><dt className="d3">{t}</dt><dd className="mt-1 text-[0.95rem] text-white/80">{d}</dd></div>
               ))}
             </dl>
           </div>

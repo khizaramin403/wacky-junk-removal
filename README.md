@@ -1,6 +1,7 @@
 # Wacky Junk Removal
 
-Next.js, Tailwind CSS, [Motion](https://motion.dev) and [anime.js](https://animejs.com).
+Next.js, Tailwind CSS, [Motion](https://motion.dev), [anime.js](https://animejs.com) and
+[Swiper](https://swiperjs.com) (`src/components/slides.tsx`).
 Components adapted from Magic UI (review marquee), React Bits (moving junk band)
 and Aceternity UI (service card hover). Fonts are Tanker and Switzer from
 Fontshare, served from `src/fonts`.

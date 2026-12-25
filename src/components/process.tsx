@@ -2,10 +2,11 @@
 
 import { useEffect, useRef } from "react";
 import { Shot } from "./photo";
+import { Slides } from "./slides";
 
 const steps = [
   { id: 6, position: "50% 60%", title: "Show us the pile", text: "Call and describe it, or text a photo. One mattress or a whole house, both are fine." },
-  { id: 37, position: "60% 0%", title: "Get your price", text: "We give you a free quote and set a day that works for you. We're open all seven." },
+  { id: 37, position: "50% 42%", title: "Get your price", text: "We give you a free quote and set a day that works for you. We're open all seven." },
   { id: 24, position: "50% 40%", title: "Watch it leave", text: "We carry it out, load the trailer and haul it off. Dumping is part of the price." },
 ];
 
@@ -33,10 +34,10 @@ export function Process({ title = "How it goes" }: { title?: string }) {
   return (
     <div ref={root}>
       <h2 className="d2">{title}</h2>
-      <div aria-hidden="true" className="relative mt-14 hidden h-12 pr-28 md:block">
+      <div aria-hidden="true" className="relative mt-4 hidden h-9 pr-20 md:block">
         <div className="absolute inset-x-0 bottom-0 h-[3px] bg-[repeating-linear-gradient(90deg,var(--color-ink)_0_28px,transparent_28px_46px)]" />
         <div className="relative h-full">
-          <svg data-rig viewBox="0 0 112 44" className="absolute bottom-[3px] left-0 h-11 w-28">
+          <svg data-rig viewBox="0 0 112 44" className="absolute bottom-[3px] left-0 h-8 w-20">
             <path d="M2 6h64v26H2z" fill="var(--color-brand)" />
             <path d="M18 6v26M34 6v26M50 6v26" stroke="var(--color-brand-deep)" strokeWidth="2" />
             <path d="M8 6 14 0l9 4 8-4 10 5 7-4 6 5" fill="var(--color-studio)" />
@@ -46,15 +47,17 @@ export function Process({ title = "How it goes" }: { title?: string }) {
           </svg>
         </div>
       </div>
-      <ol className="mt-10 grid gap-12 md:mt-8 md:grid-cols-3 md:gap-8">
+      <div className="mt-6">
+        <Slides label="How it works, in three steps" slide="w-[78%]! sm:w-[46%]! md:w-[calc((100%-1.5rem)/3)]!" controls="md:hidden">
         {steps.map((s) => (
-          <li key={s.id}>
-            <Shot id={s.id} box="aspect-[5/4] md:aspect-[4/5]" drift position={s.position} sizes="(min-width: 768px) 32vw, 92vw" />
-            <h3 className="d3 mt-6">{s.title}</h3>
-            <p className="mt-2 max-w-[38ch] text-mute">{s.text}</p>
-          </li>
+          <div key={s.id}>
+            <Shot id={s.id} box="aspect-square md:aspect-[4/3]" drift position={s.position} sizes="(min-width: 768px) 32vw, 78vw" />
+            <h3 className="d3 mt-4">{s.title}</h3>
+            <p className="mt-1 max-w-[42ch] text-[0.95rem] text-mute">{s.text}</p>
+          </div>
         ))}
-      </ol>
+      </Slides>
+      </div>
     </div>
   );
 }

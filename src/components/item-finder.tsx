@@ -23,14 +23,14 @@ export function ItemFinder() {
       <div>
         <h2 className="d2">Will you take my&nbsp;…?</h2>
         <label htmlFor={id} className="lead mt-5 block text-mute">Almost certainly. Type it in and check.</label>
-        <input id={id} type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Mattress, hot tub, shed" className="field mt-5 min-h-16 text-xl" />
+        <input id={id} type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Mattress, hot tub, shed" className="field mt-5 min-h-13" />
       </div>
       <div aria-live="polite">
         {hits.length > 0 ? (
           <ul className="flex flex-wrap gap-2">
             {hits.map((h) => (
               <li key={h.item}>
-                <Link href={`/services/${h.slug}`} className="flex min-h-12 items-center bg-fog px-4 font-medium transition-colors hover:bg-brand hover:text-white">{h.item}</Link>
+                <Link href={`/services/${h.slug}`} className="flex min-h-10 items-center rounded-[3px] bg-fog px-3.5 text-[0.95rem] transition-colors hover:bg-brand hover:text-white">{h.item}</Link>
               </li>
             ))}
           </ul>

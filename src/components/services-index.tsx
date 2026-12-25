@@ -11,24 +11,24 @@ import { Photo } from "./photo";
 export function ServicesIndex() {
   const [active, setActive] = useState(0);
   return (
-    <div className="grid gap-12 lg:grid-cols-[1.25fr_1fr] lg:gap-20">
-      <ul className="border-t-2 border-ink">
+    <div className="grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
+      <ul className="border-t border-ink">
         {services.map((s, i) => (
           <li key={s.slug} className="border-b border-ink/20">
             <Link
               href={`/services/${s.slug}`}
               onPointerEnter={() => setActive(i)}
               onFocus={() => setActive(i)}
-              className="group grid grid-cols-[6.5rem_1fr] items-center gap-x-5 py-5 lg:grid-cols-[1fr_auto] lg:py-7"
+              className="group grid grid-cols-[4.5rem_1fr] items-center gap-x-5 py-4 lg:grid-cols-[1fr_auto] lg:py-3"
             >
               <span className="relative row-span-2 block aspect-square overflow-hidden bg-fog lg:hidden">
                 <Photo id={s.photos[0]} sizes="104px" />
               </span>
-              <span className={`d3 self-end transition-[color,translate] duration-300 lg:text-[clamp(2rem,2.9vw,2.9rem)] ${active === i ? "lg:translate-x-3 lg:text-brand" : ""}`}>
+              <span className={`d3 self-end transition-[color,translate] duration-300 ${active === i ? "lg:translate-x-3 lg:text-brand" : ""}`}>
                 {s.name}
               </span>
-              <ArrowIcon className={`hidden size-8 transition duration-300 lg:block ${active === i ? "text-brand" : "-translate-x-3 opacity-0"}`} />
-              <span className="self-start text-mute lg:col-span-2 lg:mt-2">{s.short}</span>
+              <ArrowIcon className={`hidden size-5 transition duration-300 lg:block ${active === i ? "text-brand" : "-translate-x-3 opacity-0"}`} />
+              <span className="self-start text-[0.9rem] leading-snug text-mute lg:col-span-2 lg:mt-0.5">{s.short}</span>
             </Link>
           </li>
         ))}

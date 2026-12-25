@@ -14,8 +14,8 @@ export function ContactButtons({
 }) {
   return (
     <div className={`flex flex-col gap-3 sm:flex-row sm:flex-wrap ${className}`}>
-      <a href={site.tel} className={`btn btn-${tone} text-lg`}><PhoneIcon /> Call {site.phone}</a>
-      <a href={sms} className="btn btn-line text-lg"><ChatIcon /> {textLabel}</a>
+      <a href={site.tel} className={`btn btn-${tone}`}><PhoneIcon /> Call {site.phone}</a>
+      <a href={sms} className="btn btn-line"><ChatIcon /> {textLabel}</a>
     </div>
   );
 }

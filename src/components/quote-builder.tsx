@@ -54,21 +54,21 @@ export function QuoteBuilder({ detailed = false }: { detailed?: boolean }) {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="grid gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
+      <div className="grid gap-8 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
         <div>
           <ul className="grid grid-cols-2 gap-2 md:grid-cols-3">
             {items.map(([k]) => {
               const n = count[k] ?? 0;
               return (
-                <li key={k} className={`flex min-h-24 flex-col justify-between transition-colors ${n ? "bg-white text-ink" : "bg-white/10"}`}>
-                  <button type="button" onClick={() => bump(k, 1)} aria-label={`Add ${k.toLowerCase()}`} className="flex flex-1 items-start justify-between gap-2 p-4 text-left font-semibold leading-tight">
+                <li key={k} className={`flex min-h-16 lg:min-h-14 flex-col rounded-[3px] justify-between transition-colors ${n ? "bg-white text-ink" : "bg-white/10"}`}>
+                  <button type="button" onClick={() => bump(k, 1)} aria-label={`Add ${k.toLowerCase()}`} className="flex flex-1 items-start justify-between gap-2 p-3 text-left font-medium leading-tight">
                     {k}
-                    {!n && <PlusIcon className="size-5 shrink-0" />}
+                    {!n && <PlusIcon className="size-4 shrink-0" />}
                   </button>
                   {n > 0 && (
                     <div className="on-light flex items-center justify-between px-1.5 pb-1.5">
                       <button type="button" onClick={() => bump(k, -1)} aria-label={`Remove one ${k.toLowerCase()}`} className="grid size-11 place-items-center hover:bg-fog"><MinusIcon /></button>
-                      <span className="font-display text-3xl leading-none">{n}</span>
+                      <span className="text-xl font-medium tabular-nums leading-none">{n}</span>
                       <button type="button" onClick={() => bump(k, 1)} aria-label={`Add another ${k.toLowerCase()}`} className="grid size-11 place-items-center hover:bg-fog"><PlusIcon /></button>
                     </div>
                   )}
@@ -76,23 +76,23 @@ export function QuoteBuilder({ detailed = false }: { detailed?: boolean }) {
               );
             })}
           </ul>
-          <fieldset className="mt-8">
-            <legend className="font-semibold">When do you need it gone?</legend>
+          <fieldset className="mt-6">
+            <legend className="font-medium">When do you need it gone?</legend>
             <div className="mt-3 flex flex-wrap gap-2">
               {whens.map((w) => (
-                <button key={w} type="button" aria-pressed={when === w} onClick={() => { setCopied(""); setWhen(when === w ? "" : w); }} className="min-h-12 bg-white/10 px-5 font-medium transition-colors hover:bg-white/20 aria-pressed:bg-white aria-pressed:text-ink">
+                <button key={w} type="button" aria-pressed={when === w} onClick={() => { setCopied(""); setWhen(when === w ? "" : w); }} className="min-h-11 rounded-[3px] bg-white/10 px-5 font-medium transition-colors hover:bg-white/20 aria-pressed:bg-white aria-pressed:text-ink">
                   {w}
                 </button>
               ))}
             </div>
           </fieldset>
           {detailed && (
-            <div className="mt-8 grid gap-5 sm:grid-cols-2">
-              <label className="grid gap-2 font-semibold">
+            <div className="mt-6 grid gap-4 sm:grid-cols-2">
+              <label className="grid gap-2 font-medium">
                 Pickup address
                 <input value={where} onChange={(e) => { setCopied(""); setWhere(e.target.value); }} autoComplete="street-address" className="field font-normal" />
               </label>
-              <label className="grid gap-2 font-semibold">
+              <label className="grid gap-2 font-medium">
                 Anything else we should know
                 <input value={notes} onChange={(e) => { setCopied(""); setNotes(e.target.value); }} placeholder="Stairs, gate code, best day" className="field font-normal" />
               </label>
@@ -100,9 +100,9 @@ export function QuoteBuilder({ detailed = false }: { detailed?: boolean }) {
           )}
         </div>
 
-        <div className="on-light flex flex-col self-start bg-white p-5 text-ink sm:p-7 lg:sticky lg:top-28">
-          <p className="border-b border-ink/15 pb-4 text-center font-semibold">To: {site.phone}</p>
-          <div className="flex min-h-64 flex-col items-end justify-end gap-1.5 py-6">
+        <div className="on-light flex flex-col self-start bg-white p-5 text-ink lg:sticky lg:top-28">
+          <p className="border-b border-ink/15 pb-3 text-center font-medium">To: {site.phone}</p>
+          <div className="flex min-h-40 lg:min-h-32 flex-col items-end justify-end gap-1.5 py-4">
             <AnimatePresence initial={false} mode="popLayout">
               {lines.map((l, i) => (
                 <motion.p
@@ -119,9 +119,9 @@ export function QuoteBuilder({ detailed = false }: { detailed?: boolean }) {
               ))}
             </AnimatePresence>
           </div>
-          <a href={smsWith(message)} className="btn btn-red text-lg"><ChatIcon /> Send as a text</a>
+          <a href={smsWith(message)} className="btn btn-red"><ChatIcon /> Send as a text</a>
           <button type="button" onClick={copy} className="btn btn-line mt-2">{copied === "yes" ? "Copied" : "Copy the message"}</button>
-          <p aria-live="polite" className="mt-3 text-base text-mute">
+          <p aria-live="polite" className="mt-3 text-[0.9rem] leading-snug text-mute">
             {copied === "no" ? `Copying was blocked. Call ${site.phone} instead.` : "Send opens your own texting app. On a computer, copy the message or give us a call."}
           </p>
         </div>

@@ -50,10 +50,10 @@ export default async function ServicePage({ params }: Props) {
             <h2 className="d2">What we take</h2>
             <p className="lead mt-5 max-w-[34ch] text-mute">{s.short}</p>
           </div>
-          <ul className="border-t-2 border-ink">
+          <ul className="border-t border-ink">
             {s.items.map((i) => (
-              <li key={i} className="d3 flex items-center justify-between gap-6 border-b border-ink/20 py-5">
-                {i}<CheckIcon className="size-7 shrink-0 text-brand" />
+              <li key={i} className="d3 flex items-center justify-between gap-6 border-b border-ink/20 py-3">
+                {i}<CheckIcon className="size-5 shrink-0 text-brand" />
               </li>
             ))}
           </ul>
@@ -63,8 +63,8 @@ export default async function ServicePage({ params }: Props) {
       <section aria-label="Photos from our jobs" className="grid gap-2 bg-ink py-2 md:grid-cols-3">
         {jobs.map((id) => (
           <figure key={id} className="relative">
-            <Shot id={id} box="aspect-[4/5]" drift sizes="(min-width: 768px) 34vw, 100vw" />
-            <figcaption className="px-5 py-4 text-white/80">{getPhoto(id).alt}</figcaption>
+            <Shot id={id} box="aspect-[4/3]" drift sizes="(min-width: 768px) 34vw, 100vw" />
+            <figcaption className="px-5 py-3 text-[0.9rem] text-white/80">{getPhoto(id).alt}</figcaption>
           </figure>
         ))}
       </section>
@@ -76,8 +76,8 @@ export default async function ServicePage({ params }: Props) {
       <FaqSection items={serviceFaqs} />
 
       <section aria-labelledby="others" className="section bg-fog pt-0!">
-        <div className="wrap pt-20 lg:pt-28">
-          <h2 id="others" className="d2 mb-10 lg:mb-14">While we&apos;re there</h2>
+        <div className="wrap pt-12 lg:pt-16">
+          <h2 id="others" className="d2 mb-7">While we&apos;re there</h2>
           <ServiceCards except={slug} />
         </div>
       </section>

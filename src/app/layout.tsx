@@ -50,8 +50,9 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${switzer.variable} ${tanker.variable} antialiased`}>
-      <body className="pb-14 md:pb-0">
+    <html lang="en" data-scroll-behavior="smooth" className={`${switzer.variable} ${tanker.variable} antialiased`}>
+      {/* Browser extensions add attributes to body; that is not our mismatch. */}
+      <body className="pb-14 md:pb-0" suppressHydrationWarning>
         <a href="#main" className="btn btn-red sr-only z-60 focus:not-sr-only focus:fixed focus:left-3 focus:top-3">
           Skip to content
         </a>

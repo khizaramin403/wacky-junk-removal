@@ -31,8 +31,8 @@ export function Rating({ className = "" }: { className?: string }) {
     >
       <span className="grid size-11 place-items-center rounded-full bg-white"><GoogleMark /></span>
       <span className="leading-tight">
-        <span className="flex items-center gap-2 font-semibold">{site.rating} <Stars /></span>
-        <span className="text-base underline-offset-4 group-hover:underline">{site.reviewCount} Google reviews</span>
+        <span className="flex items-center gap-2 font-medium">{site.rating} <Stars /></span>
+        <span className="text-[0.95rem] underline-offset-4 group-hover:underline">{site.reviewCount} Google reviews</span>
       </span>
     </a>
   );

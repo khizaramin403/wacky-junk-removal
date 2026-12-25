@@ -31,9 +31,9 @@ export function ShedStory() {
   }
 
   return (
-    <section ref={ref} className="on-dark relative h-[340vh] bg-ink text-white">
-      <div className="sticky top-0 grid h-svh grid-rows-[1fr_auto] overflow-hidden lg:grid-cols-2 lg:grid-rows-1">
-        <div className="relative lg:order-2">
+    <section ref={ref} className="on-dark relative h-[280vh] bg-ink text-white">
+      <div className="sticky top-0 grid h-svh grid-rows-[1fr_auto] overflow-hidden lg:mx-auto lg:max-w-[var(--page)] lg:grid-cols-[1fr_1.15fr] lg:grid-rows-1 lg:items-center lg:gap-16 lg:px-10 lg:pt-[4.5rem]">
+        <div className="relative lg:order-2 lg:h-[min(28rem,66svh)] lg:overflow-hidden lg:rounded-[3px]">
           {stages.map((s, n) => (
             <div
               key={s.id}
@@ -45,17 +45,17 @@ export function ShedStory() {
             </div>
           ))}
         </div>
-        <div className="flex flex-col justify-center px-5 pb-20 pt-7 md:px-10 lg:py-28 lg:pl-[max(2.5rem,calc((100vw-1360px)/2+2.5rem))] lg:pr-16">
+        <div className="flex flex-col justify-center px-5 pb-20 pt-7 md:px-10 lg:p-0">
           <h2 className="d2">One old shed, start to finish</h2>
-          <ol className="mt-6 grid grid-cols-4 gap-2 lg:mt-12 lg:grid-cols-1 lg:gap-0">
+          <ol className="mt-6 grid grid-cols-4 gap-2 lg:mt-7 lg:grid-cols-1 lg:gap-0">
             {stages.map((s, n) => (
               <li key={s.id} className="lg:border-t lg:border-white/20">
                 <button
                   type="button"
                   onClick={() => jump(n)}
                   aria-current={n === stage ? "step" : undefined}
-                  className={`w-full border-t-4 pt-2 text-left text-sm transition-colors duration-300 sm:text-base lg:border-0 lg:py-4 lg:font-display lg:text-4xl lg:leading-none ${
-                    n === stage ? "border-brand text-white" : n < stage ? "border-brand text-white/60 lg:line-through lg:decoration-brand lg:decoration-4" : "border-white/25 text-white/60"
+                  className={`w-full border-t-2 pt-2 text-left text-sm transition-colors duration-300 sm:text-base lg:border-0 lg:py-2.5 lg:text-lg lg:font-medium ${
+                    n === stage ? "border-brand text-white" : n < stage ? "border-brand text-white/60 lg:line-through lg:decoration-brand lg:decoration-2" : "border-white/25 text-white/60"
                   }`}
                 >
                   {s.label}
@@ -63,7 +63,7 @@ export function ShedStory() {
               </li>
             ))}
           </ol>
-          <p aria-live="polite" className="lead mt-4 min-h-[3em] lg:mt-8">{stages[stage].text}</p>
+          <p aria-live="polite" className="lead mt-4 min-h-[3em] lg:mt-5">{stages[stage].text}</p>
         </div>
       </div>
     </section>

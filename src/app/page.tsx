@@ -33,21 +33,21 @@ export default function Home() {
         <div className="absolute inset-y-0 right-0 hidden w-[69.5%] max-w-[1300px] [mask-image:linear-gradient(90deg,transparent,#000_22%)] lg:block">
           <Image src={walter.src} alt="Walter from Wacky Junk Removal, holding up one finger" fill loading="eager" fetchPriority="high" sizes="(min-width: 1024px) 75vw, 1px" className="object-cover object-[35%_30%] xl:object-[0%_30%]" />
         </div>
-        <div className="wrap relative z-10 flex flex-col justify-center pt-28 lg:min-h-[min(54rem,calc(100svh-6.5rem))] lg:pb-16">
-          <h1 className="font-display text-[clamp(5.25rem,11.8vw,11.9rem)] leading-[0.82]">One call.<br />All gone.</h1>
-          <p className="lead mt-7 max-w-[34ch] text-white/90">
+        <div className="wrap relative z-10 flex flex-col justify-center pt-28 lg:min-h-[min(42rem,calc(100svh-5.5rem))] lg:pb-10 lg:pt-24">
+          <h1 className="font-display text-[clamp(3.5rem,2.4rem+3.4vw,6rem)] leading-[0.88]">One call.<br />All gone.</h1>
+          <p className="lead mt-5 max-w-[34ch] text-white/90">
             Family-owned junk removal in Temple, TX and surrounding areas. No job too small or too large.
           </p>
-          <ContactButtons className="mt-8" />
-          <Rating className="mt-8 self-start" />
+          <ContactButtons className="mt-6" />
+          <Rating className="mt-6 self-start" />
         </div>
         <div className="relative -mt-6 aspect-[4/5] md:-mt-40 md:aspect-[4/3] [mask-image:linear-gradient(180deg,transparent,#000_22%)] lg:hidden">
           <Image src={walter.src} alt="Walter from Wacky Junk Removal, holding up one finger" fill loading="eager" sizes="(min-width: 1024px) 1px, 170vw" className="object-cover object-[52%_50%]" />
         </div>
         <div className="relative bg-ink">
-          <ul className="wrap grid grid-cols-2 gap-x-6 gap-y-6 py-7 lg:grid-cols-4">
+          <ul className="wrap grid grid-cols-2 gap-x-6 gap-y-5 py-5 lg:grid-cols-4">
             {facts.map(([a, b]) => (
-              <li key={a}><span className="block text-lg font-semibold leading-tight">{a}</span><span className="mt-1 block text-base leading-snug text-white/70">{b}</span></li>
+              <li key={a}><span className="block font-medium leading-tight">{a}</span><span className="mt-0.5 block text-[0.875rem] leading-snug text-white/65">{b}</span></li>
             ))}
           </ul>
         </div>
@@ -55,7 +55,7 @@ export default function Home() {
 
       <section className="section">
         <div className="wrap">
-          <div className="mb-12 grid gap-5 lg:mb-16 lg:grid-cols-[1.25fr_1fr] lg:items-end lg:gap-20">
+          <div className="mb-8 grid gap-3 lg:mb-9 lg:grid-cols-[1.25fr_1fr] lg:items-end lg:gap-20">
             <h2 className="d2">What we haul</h2>
             <p className="lead max-w-[40ch] text-mute">Everything you can imagine. If it isn&apos;t listed here, call and ask. We do it all.</p>
           </div>
@@ -71,7 +71,7 @@ export default function Home() {
 
       <section className="section on-dark bg-brand text-white" id="quote">
         <div className="wrap">
-          <div className="mb-10 grid gap-5 lg:mb-14 lg:grid-cols-[1.35fr_1fr] lg:items-end lg:gap-16">
+          <div className="mb-8 grid gap-3 lg:mb-8 lg:grid-cols-[1.35fr_1fr] lg:items-end lg:gap-16">
             <h2 className="d2">What needs to go?</h2>
             <p className="lead max-w-[40ch]">Tap it. We&apos;ll write the text message, you press send.</p>
           </div>
@@ -82,33 +82,33 @@ export default function Home() {
       <section className="section overflow-hidden bg-fog">
         <div className="wrap grid gap-10 lg:grid-cols-[1.6fr_1fr] lg:items-end lg:gap-20">
           <figure>
-            <Stars className="h-8 w-40" />
-            <blockquote className="mt-6 font-display text-[clamp(2.1rem,1.2rem+3.4vw,4.5rem)] leading-[1]">
+            <Stars className="h-5 w-[6.25rem]" />
+            <blockquote className="mt-5 text-[clamp(1.5rem,1.25rem+1vw,2.25rem)] font-medium leading-[1.12] tracking-[-0.03em]">
               “Did exactly what he said he would.”
             </blockquote>
             <figcaption className="mt-5"><span className="font-semibold">{laura.name}</span> <span className="text-mute">on a house move-out, {laura.when}</span></figcaption>
           </figure>
           <div>
-            <p className="font-display text-[clamp(6rem,11vw,11rem)] leading-[0.8] text-brand">{site.rating}</p>
+            <p className="font-display text-[clamp(3.5rem,2.75rem+1.6vw,4.75rem)] leading-[0.8] text-brand">{site.rating}</p>
             <p className="lead mt-4">from {site.reviewCount} reviews on Google</p>
             <Link href="/reviews" className="link mt-3 inline-block">Read the reviews</Link>
           </div>
         </div>
-        <div className="mt-14"><ReviewWall /></div>
+        <div className="mt-9"><ReviewWall /></div>
       </section>
 
       <section className="on-dark bg-studio text-white">
         <div className="grid lg:grid-cols-2">
           <div className="grid grid-cols-2">
-            <Shot id={3} box="aspect-[3/4] lg:aspect-auto lg:min-h-[46rem]" position="50% 47%" sizes="(min-width: 1024px) 25vw, 50vw" />
+            <Shot id={3} box="aspect-[3/4] lg:aspect-auto lg:min-h-[25rem]" position="50% 47%" sizes="(min-width: 1024px) 25vw, 50vw" />
             <Shot id={4} box="aspect-[3/4] lg:aspect-auto" position="50% 50%" sizes="(min-width: 1024px) 25vw, 50vw" />
           </div>
-          <div className="flex flex-col justify-center px-5 py-16 md:px-10 lg:px-20">
-            <h2 className="d2 max-w-[10ch]">Rather load it yourself?</h2>
-            <p className="lead mt-6 max-w-[42ch] text-white/85">
+          <div className="flex flex-col justify-center px-5 py-12 md:px-10 lg:px-16">
+            <h2 className="d2 max-w-[20ch]">Rather load it yourself?</h2>
+            <p className="lead mt-4 max-w-[42ch] text-white/85">
               Rent the dump trailer and fill it over the weekend. Or let us do the work and save yourself the labor.
             </p>
-            <Link href="/trailer-rental" className="btn btn-white mt-8 self-start text-lg">Rent the trailer</Link>
+            <Link href="/trailer-rental" className="btn btn-white mt-7 self-start">Rent the trailer</Link>
           </div>
         </div>
       </section>
