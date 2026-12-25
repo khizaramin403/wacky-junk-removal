@@ -2,6 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { services } from "@/data/services";
 import { nav, site } from "@/data/site";
+import { FacebookIcon, GoogleIcon, InstagramIcon } from "./icons";
+
+const social = [
+  { href: site.facebook, label: "Facebook", Icon: FacebookIcon },
+  { href: site.instagram, label: "Instagram", Icon: InstagramIcon },
+  { href: site.google, label: "Google", Icon: GoogleIcon },
+];
 
 export function Footer() {
   return (
@@ -11,6 +18,15 @@ export function Footer() {
           <Image src="/brand/mark-light.webp" alt="" width={871} height={886} sizes="120px" className="h-20 w-auto" />
           <Image src="/brand/word-light.webp" alt="Wacky Junk Removal" width={1044} height={210} sizes="260px" className="mt-4 h-9 w-auto" />
           <p className="mt-5 max-w-[30ch] text-white/75">Family owned, licensed and insured. Here to help you.</p>
+          <ul className="mt-5 flex gap-2.5">
+            {social.map(({ href, label, Icon }) => (
+              <li key={label}>
+                <a href={href} target="_blank" rel="noopener noreferrer" aria-label={`${site.name} on ${label}`} title={label} className="grid size-11 place-items-center border border-white/25 transition-colors hover:border-brand hover:bg-brand">
+                  <Icon />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
         <nav aria-label="Services" className="max-md:col-span-2">
           <h2 className="text-[0.95rem] font-medium text-white/55">What we haul</h2>

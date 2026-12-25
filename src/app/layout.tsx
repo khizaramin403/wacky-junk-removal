@@ -46,6 +46,7 @@ const jsonLd = {
   },
   areaServed: "Temple, TX and surrounding areas",
   openingHours: "Mo-Su 08:00-19:00",
+  sameAs: [site.facebook, site.instagram, site.google],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

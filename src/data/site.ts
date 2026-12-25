@@ -10,7 +10,9 @@ export const site = {
   // Used for the live "open now" note. Hours are Temple, TX time.
   opens: 8,
   closes: 19,
-  google: "https://share.google/MCaiNRVkfbnkae7Bt",
+  google: "https://share.google/PZkj6gtbBnChFaQAJ",
+  facebook: "https://www.facebook.com/profile.php?id=61595188588471",
+  instagram: "https://www.instagram.com/wackyjunkremoval/",
   directions:
     "https://www.google.com/maps/dir/?api=1&destination=1821+S+37th+St,+Temple,+TX+76504",
   map: "https://www.google.com/maps?q=1821+S+37th+St,+Temple,+TX+76504&z=12&output=embed",
