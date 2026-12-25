@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ContactButtons } from "@/components/contact-buttons";
 import { FaqSection } from "@/components/faq";
 import { CheckIcon } from "@/components/icons";
+import { HeroText } from "@/components/mobile-hero";
 import { PageHero } from "@/components/page-hero";
 import { Shot } from "@/components/photo";
 import { Process } from "@/components/process";
@@ -36,12 +37,14 @@ export default async function ServicePage({ params }: Props) {
   const s = services.find((x) => x.slug === slug);
   if (!s) notFound();
   const [hero, ...jobs] = s.photos;
+  const sms = smsWith(`Hi, I'd like a free quote for: ${s.name.toLowerCase()}.\n`);
 
   return (
     <>
       <PageHero title={s.name} photo={hero}>
         <p>{s.intro}</p>
-        <ContactButtons className="mt-8" sms={smsWith(`Hi, I'd like a free quote for: ${s.name.toLowerCase()}.\n`)} />
+        <HeroText sms={sms} />
+        <ContactButtons className="mt-8 max-lg:hidden" sms={sms} />
       </PageHero>
 
       <section className="section">

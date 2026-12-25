@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ContactButtons } from "@/components/contact-buttons";
 import { FaqSection } from "@/components/faq";
 import { ItemFinder } from "@/components/item-finder";
+import { HeroText } from "@/components/mobile-hero";
 import { PageHero } from "@/components/page-hero";
 import { Shot } from "@/components/photo";
 import { Process } from "@/components/process";
@@ -28,7 +29,8 @@ export default function Services() {
     <>
       <PageHero title="If it's junk, we take it" photo={38} position="50% 60%">
         <p>One armchair or a whole house. We load it, haul it and dump it, any day of the week.</p>
-        <ContactButtons className="mt-8" />
+        <HeroText />
+        <ContactButtons className="mt-8 max-lg:hidden" />
       </PageHero>
 
       <section className="section">

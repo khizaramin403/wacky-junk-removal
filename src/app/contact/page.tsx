@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { FaqSection } from "@/components/faq";
 import { ChatIcon, PhoneIcon } from "@/components/icons";
+import { HeroPhoto, HeroRating, HeroText, heroBox } from "@/components/mobile-hero";
 import { OpenNow } from "@/components/open-now";
 import { Shot } from "@/components/photo";
 import { QuoteBand } from "@/components/quote-band";
@@ -26,13 +27,16 @@ const send = [
 export default function Contact() {
   return (
     <>
-      <section className="on-dark relative overflow-hidden bg-studio text-white">
-        <div aria-hidden="true" className="diamond absolute -right-40 -top-24 w-[56rem] opacity-15" />
-        <div className="wrap relative pb-12 pt-28 lg:pb-14 lg:pt-32">
-          <OpenNow />
-          <h1 className="lead mt-5">Call or text for a free quote</h1>
-          <a href={site.tel} className="mt-3 block w-fit font-display text-[clamp(3rem,2rem+5vw,6.75rem)] leading-[0.9] transition-colors hover:text-[#ff5a5f]">{site.phone}</a>
-          <div className="mt-7 flex flex-col gap-6 sm:flex-row sm:items-center">
+      <section className="on-dark relative overflow-hidden bg-ink text-white lg:bg-studio">
+        <div aria-hidden="true" className="diamond absolute max-lg:hidden -right-40 -top-24 w-[56rem] opacity-15" />
+        <div className={`wrap ${heroBox} lg:block lg:min-h-0 lg:pb-14 lg:pt-32`}>
+          <HeroPhoto id={26} position="50% 30%" />
+          <HeroRating />
+          <OpenNow className="relative" />
+          <h1 className="lead relative mt-2 lg:mt-5">Call or text for a free quote</h1>
+          <a href={site.tel} className="relative mt-2 block w-fit font-display text-[clamp(3rem,15.5vw,6.75rem)] lg:mt-3 lg:text-[clamp(3rem,2rem+5vw,6.75rem)] leading-[0.9] transition-colors hover:text-[#ff5a5f]">{site.phone}</a>
+          <HeroText />
+          <div className="mt-7 flex items-center gap-6 max-lg:hidden">
             <div className="flex flex-wrap gap-3">
               <a href={site.tel} className="btn btn-red"><PhoneIcon /> Call now</a>
               <a href={site.sms} className="btn btn-line"><ChatIcon /> Text us</a>

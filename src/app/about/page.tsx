@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ContactButtons } from "@/components/contact-buttons";
+import { HeroPhoto, HeroRating, HeroText, heroBox, heroTitle } from "@/components/mobile-hero";
 import { OpenNow } from "@/components/open-now";
 import { Shot } from "@/components/photo";
 import { QuoteBand } from "@/components/quote-band";
@@ -26,16 +27,18 @@ export default function About() {
   const walter = getPhoto(1);
   return (
     <>
-      <section className="on-dark relative overflow-hidden bg-studio text-white">
-        <div className="relative aspect-[5/6] sm:aspect-[4/3] lg:absolute lg:inset-y-0 lg:left-0 lg:aspect-auto lg:w-[66%] lg:[mask-image:linear-gradient(270deg,transparent,#000_26%)]">
-          <Image src={walter.src} alt={walter.alt} fill loading="eager" fetchPriority="high" sizes="(min-width: 1024px) 66vw, 130vw" className="object-cover object-[58%_30%]" />
-          <div className="absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-studio to-transparent lg:hidden" />
+      <section className="on-dark relative overflow-hidden bg-ink text-white lg:bg-studio">
+        <div className="absolute inset-y-0 left-0 hidden w-[66%] lg:block lg:[mask-image:linear-gradient(270deg,transparent,#000_26%)]">
+          <Image src={walter.src} alt={walter.alt} fill loading="eager" fetchPriority="high" sizes="(min-width: 1024px) 66vw, 1px" className="object-cover object-[58%_30%]" />
         </div>
-        <div className="wrap relative grid lg:min-h-[min(32rem,82svh)] lg:grid-cols-[1.25fr_1fr]">
-          <div className="-mt-16 flex flex-col justify-center pb-12 lg:col-start-2 lg:mt-0 lg:pb-14 lg:pt-28">
-            <h1 className="d1">Heavy lifting, done with a smile</h1>
+        <div className={`wrap ${heroBox} lg:grid lg:min-h-[min(32rem,82svh)] lg:grid-cols-[1.25fr_1fr] lg:pb-0`}>
+          <HeroPhoto id={1} className="object-[52%_40%] landscape:object-[50%_14%]" />
+          <HeroRating />
+          <div className="relative flex flex-col justify-center lg:col-start-2 lg:pb-14 lg:pt-28">
+            <h1 className={heroTitle}>Heavy lifting, done with a smile</h1>
             <p className="lead mt-4 max-w-[38ch] text-white/85">Wacky Junk Removal is a family business in Temple, TX. We take pride in what we do.</p>
-            <Rating className="mt-6 self-start" />
+            <HeroText />
+            <Rating className="mt-6 self-start max-lg:hidden" />
           </div>
         </div>
       </section>

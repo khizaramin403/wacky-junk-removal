@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ContactButtons } from "@/components/contact-buttons";
+import { HeroPhoto, heroBox } from "@/components/mobile-hero";
 import { Shot } from "@/components/photo";
 import { Process } from "@/components/process";
 import { QuoteBand } from "@/components/quote-band";
@@ -19,15 +20,16 @@ export default function Reviews() {
   const [kyle, robert] = reviewsBy("Kyle Conley", "Robert Rudnai");
   return (
     <>
-      <section className="on-dark relative overflow-hidden bg-studio text-white">
-        <div aria-hidden="true" className="diamond absolute -right-24 -top-10 w-[50rem] opacity-20" />
-        <div className="wrap relative grid gap-8 pb-12 pt-28 lg:grid-cols-[auto_1fr] lg:items-end lg:gap-14 lg:pb-14 lg:pt-32">
-          <p className="font-display text-[clamp(6rem,5rem+6vw,11rem)] leading-[0.78]" aria-hidden="true">{site.rating}</p>
-          <div>
+      <section className="on-dark relative overflow-hidden bg-ink text-white lg:bg-studio">
+        <div aria-hidden="true" className="diamond absolute max-lg:hidden -right-24 -top-10 w-[50rem] opacity-20" />
+        <div className={`wrap ${heroBox} lg:grid lg:min-h-0 lg:grid-cols-[auto_1fr] lg:items-end lg:gap-14 lg:pb-14 lg:pt-32`}>
+          <HeroPhoto id={9} position="50% 22%" />
+          <p className="relative font-display text-[clamp(6rem,5rem+6vw,11rem)] leading-[0.78]" aria-hidden="true">{site.rating}</p>
+          <div className="relative max-lg:mt-6">
             <Stars className="h-6 w-[7.5rem]" />
             <h1 className="d2 mt-4"><span className="sr-only">{site.rating} stars from </span>{site.reviewCount} Google reviews</h1>
             <p className="lead mt-2.5 max-w-[40ch] text-white/85">Written by the people whose couches, hot tubs and garages we&apos;ve cleared out.</p>
-            <a href={site.google} target="_blank" rel="noopener noreferrer" className="btn btn-white mt-5"><GoogleMark /> See them on Google</a>
+            <a href={site.google} target="_blank" rel="noopener noreferrer" className="btn btn-white mt-5 max-sm:w-full"><GoogleMark /> See them on Google</a>
           </div>
         </div>
       </section>

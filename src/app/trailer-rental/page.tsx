@@ -32,7 +32,7 @@ export default function TrailerRental() {
     <>
       <PageHero title="Fill it over the weekend" photo={2} position="50% 42%">
         <p>Rent our dump trailer and clear the place out at your own pace.</p>
-        <a href="#weekend" className="btn btn-red mt-7">Pick your weekend</a>
+        <a href="#weekend" className="btn btn-red mt-5 w-full max-lg:bg-white max-lg:text-ink sm:w-auto lg:mt-7">Pick your weekend</a>
       </PageHero>
 
       <section className="section">
