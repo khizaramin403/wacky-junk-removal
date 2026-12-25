@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ContactButtons } from "@/components/contact-buttons";
 import { FaqSection } from "@/components/faq";
+import { ChatIcon } from "@/components/icons";
 import { JunkBand } from "@/components/junk-band";
 import { Shot } from "@/components/photo";
 import { Process } from "@/components/process";
@@ -28,23 +29,27 @@ export default function Home() {
   const [laura] = reviewsBy("Laura Sulak");
   return (
     <>
-      <section className="on-dark relative overflow-hidden bg-studio text-white">
+      <section className="on-dark relative overflow-hidden bg-ink text-white lg:bg-studio">
         {/* The portrait's own grey backdrop runs into the section colour. */}
         <div className="absolute inset-y-0 right-0 hidden w-[69.5%] max-w-[1300px] [mask-image:linear-gradient(90deg,transparent,#000_22%)] lg:block">
           <Image src={walter.src} alt="Walter from Wacky Junk Removal, holding up one finger" fill loading="eager" fetchPriority="high" sizes="(min-width: 1024px) 75vw, 1px" className="object-cover object-[35%_30%] xl:object-[0%_30%]" />
         </div>
-        <div className="wrap relative z-10 flex flex-col justify-center pt-28 lg:min-h-[min(42rem,calc(100svh-5.5rem))] lg:pb-10 lg:pt-24">
-          <h1 className="font-display text-[clamp(3.5rem,2.4rem+3.4vw,6rem)] leading-[0.88]">One call.<br />All gone.</h1>
-          <p className="lead mt-5 max-w-[34ch] text-white/90">
+        {/* Phones and tablets: the portrait fills the top and fades to dark behind the text. */}
+        <div className="wrap relative z-10 flex min-h-[max(33rem,min(60rem,calc(100svh-3.5rem)))] flex-col justify-end pb-7 pt-28 md:min-h-[min(60rem,100svh)] md:pb-12 lg:min-h-[min(42rem,calc(100svh-5.5rem))] lg:justify-center lg:pb-10 lg:pt-24">
+          <div className="absolute inset-x-0 top-0 bottom-[17rem] -z-10 [mask-image:linear-gradient(#000_52%,transparent)] md:bottom-[14rem] lg:hidden">
+            <Image src={walter.src} alt="Walter from Wacky Junk Removal, holding up one finger" fill loading="eager" fetchPriority="high" sizes="(min-width: 1024px) 1px, 130vw" className="object-cover object-[52%_40%] landscape:object-[50%_14%]" />
+            <div className="absolute inset-x-0 top-0 h-32 bg-linear-to-b from-ink/80 to-transparent" />
+          </div>
+          <Rating className="on-light mb-5 self-end rounded-[3px] bg-white py-1 pl-1.5 pr-3.5 text-ink lg:hidden" />
+          <h1 className="font-display text-[clamp(4rem,min(19.5vw,22svh),7rem)] lg:text-[clamp(3.5rem,2.4rem+3.4vw,6rem)] leading-[0.88]">One call.<br />All gone.</h1>
+          <p className="lead mt-4 max-w-[44ch] text-white/90 lg:mt-5 lg:max-w-[34ch]">
             Family-owned junk removal in Temple, TX and surrounding areas. No job too small or too large.
           </p>
-          <ContactButtons className="mt-6" />
-          <Rating className="mt-6 self-start" />
+          <a href={site.sms} className="btn btn-white mt-5 sm:self-start lg:hidden"><ChatIcon /> Text a photo, get a free quote</a>
+          <ContactButtons className="mt-6 max-lg:hidden" />
+          <Rating className="mt-6 self-start max-lg:hidden" />
         </div>
-        <div className="relative -mt-6 aspect-[4/5] md:-mt-40 md:aspect-[4/3] [mask-image:linear-gradient(180deg,transparent,#000_22%)] lg:hidden">
-          <Image src={walter.src} alt="Walter from Wacky Junk Removal, holding up one finger" fill loading="eager" sizes="(min-width: 1024px) 1px, 170vw" className="object-cover object-[52%_50%]" />
-        </div>
-        <div className="relative bg-ink">
+        <div className="relative border-t border-white/15 bg-ink lg:border-0">
           <ul className="wrap grid grid-cols-2 gap-x-6 gap-y-5 py-5 lg:grid-cols-4">
             {facts.map(([a, b]) => (
               <li key={a}><span className="block font-medium leading-tight">{a}</span><span className="mt-0.5 block text-[0.875rem] leading-snug text-white/65">{b}</span></li>
