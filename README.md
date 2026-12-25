@@ -8,6 +8,8 @@ A website for Wacky Junk Removal, a family-owned junk removal company in Temple,
 Texas. It is built to get a visitor from "I have a pile of junk" to a call or a
 text message in a few taps.
 
+**[View the live site](https://wacky-junk-removal.vercel.app)**
+
 Built with Next.js 16, React 19, TypeScript and Tailwind CSS 4.
 
 ## What it does
