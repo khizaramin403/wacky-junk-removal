@@ -18,7 +18,7 @@ export function ServiceCards({ except }: { except?: string }) {
       href={`/services/${s.slug}`}
       draggable={false}
       onPointerEnter={(e) => { if (e.pointerType === "mouse") setHovered(s.slug); }}
-      className={`on-dark group relative flex h-[19rem] flex-col justify-end overflow-hidden rounded-[3px] bg-ink text-white transition duration-500 lg:h-[16.5rem] ${hovered && hovered !== s.slug ? "lg:opacity-45" : ""}`}
+      className={`on-dark group relative flex h-[19rem] flex-col justify-end overflow-hidden rounded-[3px] bg-ink text-white transition duration-500 lg:h-[13.5rem] ${hovered && hovered !== s.slug ? "lg:opacity-45" : ""}`}
     >
       <Photo id={s.photos[0]} position={s.slug.startsWith("appliances") ? "50% 88%" : undefined} sizes="(min-width: 1024px) 50vw, (min-width: 640px) 46vw, 78vw" className="transition-transform duration-700 ease-out group-hover:scale-105" />
       <span className="absolute inset-x-0 bottom-0 h-3/4 bg-linear-to-t from-ink via-ink/60 to-transparent" />
